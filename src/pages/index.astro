@@ -980,6 +980,11 @@ const teamIcons: Record<string, string> = {
     gap: 1rem;
   }
 
+  /* The year tabs hide the other year; display: grid above would otherwise override that. */
+  .gallery-grid[hidden] {
+    display: none;
+  }
+
   .shot {
     position: relative;
     margin: 0;
