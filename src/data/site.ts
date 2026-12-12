@@ -140,7 +140,7 @@ export const gallery2026 = [
   { image: g26SangoPrayer, caption: 'Students in prayer at Sango Ota High School', tall: true },
   { image: g26HandsRaised, caption: 'Hands raised in worship during a school outreach', wide: true },
   { image: g26StBenedictPupils, caption: 'Pupils listening at St. Benedict Schools', tall: true },
-  { image: g26AltarCall, caption: 'Altar call during a school outreach' },
+  { image: g26AltarCall, caption: 'Praying for newly elected prefects' },
   { image: g26Evening, caption: 'Evening outreach at God’s Will Lifeline Schools', wide: true },
   { image: g26EveningPrayer, caption: 'Prayer at an evening outreach', tall: true },
   { image: g26StBenedictTeaching, caption: 'Teaching at St. Benedict Schools' },
