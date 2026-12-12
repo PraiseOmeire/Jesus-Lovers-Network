@@ -12,8 +12,24 @@ import crusadeNight from '../assets/images/crusade-2025-night.jpg';
 import crusadePreaching from '../assets/images/crusade-2025-preaching.jpg';
 import ministryPrayer from '../assets/images/ministry-prayer.jpg';
 import ministryCrowd from '../assets/images/ministry-crowd.jpg';
-import teamEvent from '../assets/images/team-event.jpg';
-import teamField from '../assets/images/team-field.jpg';
+
+// 2026 gallery
+import g26StBenedictTeaching from '../assets/images/gallery-2026/st-benedict-teaching.jpg';
+import g26StBenedictPrayer from '../assets/images/gallery-2026/st-benedict-prayer.jpg';
+import g26StBenedictPupils from '../assets/images/gallery-2026/st-benedict-pupils.jpg';
+import g26SangoFilm from '../assets/images/gallery-2026/sango-ota-high-film.jpg';
+import g26SangoWorship from '../assets/images/gallery-2026/sango-ota-high-worship.jpg';
+import g26SangoPrayer from '../assets/images/gallery-2026/sango-ota-high-prayer.jpg';
+import g26HandsRaised from '../assets/images/gallery-2026/outreach-hands-raised.jpg';
+import g26AltarCall from '../assets/images/gallery-2026/outreach-altar-call.jpg';
+import g26Students from '../assets/images/gallery-2026/outreach-students.jpg';
+import g26AwardGroup from '../assets/images/gallery-2026/luc-award-group.jpg';
+import g26AwardWinner from '../assets/images/gallery-2026/luc-award-winner.jpg';
+import g26AwardBoys from '../assets/images/gallery-2026/luc-award-boys.jpg';
+import g26Teaching from '../assets/images/gallery-2026/outreach-teaching.jpg';
+import g26Ministry from '../assets/images/gallery-2026/outreach-ministry.jpg';
+import g26Evening from '../assets/images/gallery-2026/evening-outreach.jpg';
+import g26EveningPrayer from '../assets/images/gallery-2026/evening-prayer.jpg';
 
 export const site = {
   name: 'Jesus Lovers Network',
@@ -23,23 +39,13 @@ export const site = {
     'Jesus Lovers Network raises young people to become lovers of Christ through school evangelism, prayer, conferences and crusades.',
 };
 
-// The home page hero fades through these photos in order, about every 6 seconds.
-// `position` (optional) moves the crop, e.g. 'center 30%'.
-export const heroSlides: { image: ImageMetadata; alt: string; position?: string }[] = [
-  { image: teamEvent, alt: 'The Jesus Lovers Network team together at an outreach' },
-  { image: crusadeNight, alt: 'An evening crowd gathered at the Jesus the Way crusade', position: 'center 55%' },
-  { image: filmshowIgbala, alt: 'Students watching a gospel film show in a school hall', position: 'center 45%' },
-  { image: evangelismMeritLand, alt: 'School evangelism at Merit Land School, Ota', position: 'center 45%' },
-  { image: ministryCrowd, alt: 'Prayer and ministry at an outreach', position: 'center 40%' },
-  { image: teamField, alt: 'Team members standing together on a school field', position: 'center 40%' },
-];
-
 export const nav = [
   { label: 'About', href: '#about' },
   { label: 'Programmes', href: '#programmes' },
   { label: 'Light-Up', href: '#light-up' },
   { label: 'Gallery', href: '#gallery' },
   { label: 'Testimonies', href: '#testimonies' },
+  { label: 'Volunteer', href: '#volunteer' },
 ];
 
 export const vision =
@@ -61,7 +67,7 @@ export const values = [
 
 export const setMan = {
   name: 'Evangelist David S. Eze',
-  role: 'Set-Man, Jesus Lovers Network',
+  role: 'Visionary Leader, Jesus Lovers Network',
   bio: [
     'Evangelist David S. Eze is passionate to see young souls come to Christ and live a purposeful life according to God’s original order and ordination for their lives.',
     'His desire is to see youths and teenagers set on fire, with hearts burning for Jesus and taking over the world for Christ. He loves to see young souls saved, converted to the kingdom of light and delivered from the oppression of darkness.',
@@ -125,26 +131,110 @@ export const gallery = [
   { image: crusadeNight, caption: 'Jesus the Way Crusade, 2025' },
 ];
 
+// School names in these captions come from signs and uniforms in the photos.
+export const gallery2026 = [
+  { image: g26AwardGroup, caption: 'Light-Up Conference 2026 award presentation', wide: true },
+  { image: g26AwardWinner, caption: 'Light-Up Conference 2026 award winner, Irinze Victor', tall: true },
+  { image: g26SangoFilm, caption: 'Film show at Sango Ota High School' },
+  { image: g26StBenedictPrayer, caption: 'Prayer at St. Benedict Schools' },
+  { image: g26SangoPrayer, caption: 'Students in prayer at Sango Ota High School', tall: true },
+  { image: g26HandsRaised, caption: 'Hands raised in worship during a school outreach', wide: true },
+  { image: g26StBenedictPupils, caption: 'Pupils listening at St. Benedict Schools', tall: true },
+  { image: g26AltarCall, caption: 'Altar call during a school outreach' },
+  { image: g26Evening, caption: 'Evening outreach at God’s Will Lifeline Schools', wide: true },
+  { image: g26EveningPrayer, caption: 'Prayer at an evening outreach', tall: true },
+  { image: g26StBenedictTeaching, caption: 'Teaching at St. Benedict Schools' },
+  { image: g26SangoWorship, caption: 'Worship at Sango Ota High School', tall: true },
+  { image: g26Students, caption: 'With students after a school outreach', wide: true },
+  { image: g26AwardBoys, caption: 'Celebrating the Light-Up Conference 2026 award', tall: true },
+  { image: g26Teaching, caption: 'Sharing the Word in a classroom', tall: true },
+  { image: g26Ministry, caption: 'Ministering to students', tall: true },
+];
+
+export const volunteer = {
+  intro:
+    'There is a place for you in what God is doing through Jesus Lovers Network. Bring your gifts, your time and your heart — and serve alongside a family that loves Jesus and loves young people.',
+  // The Join button opens WhatsApp with this message ready to send.
+  joinLink:
+    'https://wa.me/2348139183140?text=' +
+    encodeURIComponent('Hello Jesus Lovers Network, I would like to join the volunteer team.'),
+};
+
+export const volunteerTeams = [
+  { name: 'Media Team', text: 'Photos, videos, design and social media.', icon: 'camera' },
+  { name: 'Welfare Team', text: 'Caring for people and running welfare drives.', icon: 'heart' },
+  { name: 'Outreach Team', text: 'Taking the gospel to schools and communities.', icon: 'megaphone' },
+  { name: 'Logistics & Planning Team', text: 'Planning events and moving the team.', icon: 'calendar' },
+] as const;
+
+// Testimonies are shown newest first. `source` is the small label on each card.
+// Separate paragraphs inside a quote with a blank line (\n\n).
 export const testimonies = [
   {
+    source: 'My JLN Story · 2026',
+    name: 'Bro. Abraham',
+    quote:
+      'My life has not been the same. I left the ways I usually behaved in secondary school; my thinking pattern and lifestyle changed. LUC 2026 stood out for me — I saw the way the power of God moved. I was really touched and it stirred my hunger for God.\n\nI usually asked God that I need a place to worship that is near my house, and JLN happened to start a fellowship near my house. God answered my prayer.',
+  },
+  {
+    source: 'My JLN Story · 2026',
+    name: 'Bro. Miracle',
+    quote:
+      'God brought me out from street life and the ways I lived before. God has changed my life. He has ignited my prayer life — from the 24-hour prayers, my prayers changed. God has also taught me to talk to people; I can now give advice to people and proffer solutions.',
+  },
+  {
+    source: 'My JLN Story · 2026',
+    name: 'Bro. Gabriel',
+    quote:
+      'One of the days, Evang. David came to our school and talked to us on being disciplined, and that the act of discipline can change my life. That word stood out for me and I began to work with it. I used to be stubborn before, but because of that word I began to ask God, “How can I be disciplined?” The Holy Spirit made me understand that I can be disciplined by reading the Word and following God’s way.\n\nGradually, I began to see changes in my life that were noticed even in my home, and it was also noticed by my principal. And as God will have it, in SS 3, I have been elected the head boy of my secondary school.',
+  },
+  {
+    source: 'My JLN Story · 2026',
+    name: 'Sis. Lydia',
+    quote:
+      'I’m grateful to God for Jesus Lovers Network. These two years, I can testify that I have not lost my phone — before now, I usually lost my phone. I want to thank God for our Thursday programmes; I always get a word of encouragement and a word of comfort every time I come. I also want to thank God for expanding the vision of AI in schools, and for the gift of a mentor for timely direction.',
+  },
+  {
+    source: 'My JLN Story · 2026',
+    name: 'Bro. Precious',
+    quote:
+      'Joining JLN was God-orchestrated. I want to thank God that at every meeting I come for, the atmosphere of God’s presence is constant. Also, I want to thank God for the love that has been shown to me here.',
+  },
+  {
+    source: 'My JLN Story · 2026',
+    name: 'Sis. Timmy',
+    quote:
+      'JLN has really taught me about sacrifice and interceding for people you do not even know or may never meet — and these are the kind of prayers that Jesus values. Also, JLN is that community: I know I have people and I am not alone.\n\nAlso, timely answers to questions that have been on my mind. During meetings, Evang. David could randomly be talking about something, and that brings answers to my questions.',
+  },
+  {
+    source: 'My JLN Story · 2026',
+    name: 'Sis. Peace',
+    quote:
+      'Being part of Jesus Lovers Network in school has impacted my life in a beautiful way. Whenever we host the pastor, there’s always this uplifting spirit I can’t really explain. His teachings and words of impact are things that stay with me long after the gathering is over.\n\nOne major thing the experience has changed in me is my attitude towards worship. Before now, I naturally preferred praise because I love dancing and expressing my joy through it. I didn’t really take worship as seriously as I do now. But through his teachings and the atmosphere during those gatherings, I began to develop a deeper love for worship. I started understanding that worship is more than just singing; it’s a way of connecting deeply with God. I still love praises oo, but the spirit of worship during and after the school fellowship is actually top notch. Today, I genuinely enjoy worship because it helps me feel more connected to God and strengthens my spiritual life. It leads me to the Spirit.\n\nBefore encountering Jesus Lovers Network, I was always stuttering while praying in public, because my worship foundation wasn’t really strong — but now I even volunteer to pray among family and friends. I’m grateful to Jesus Lovers Network for being part of this beautiful transformation in my walk with God. Thank God for using Jesus Lovers Network to bless me too.',
+  },
+  {
+    source: 'Light-Up Conference 2025',
+    name: 'Olaranrewaju Aina S.',
     quote:
       'My parents had not been together for a long time. During LUC 2025, I asked God to bring them together again, and He did. Now they are together.',
-    name: 'Olaranrewaju Aina S.',
   },
   {
+    source: 'Light-Up Conference 2025',
+    name: 'Ogbonna Favour',
     quote:
       'I am thanking God for restoring my sight. I couldn’t see well before LUC 2025, but after the prayers by the pastor I began to see clearly.',
-    name: 'Ogbonna Favour',
   },
   {
+    source: 'Light-Up Conference 2025',
+    name: 'Onyema Esther',
     quote:
       'During LUC 2025 my mum was sick. The pastor prayed and she became well. My phone was also stolen around that time — I asked God for a new one and He provided one much better than the former.',
-    name: 'Onyema Esther',
   },
   {
+    source: 'Light-Up Conference 2025',
+    name: 'David Chukwukadibia',
     quote:
       'I am thanking God for my sister. During the programme she was called out and prayed for. She couldn’t hear in her right ear for many years, but after the prayer she can now hear.',
-    name: 'David Chukwukadibia',
   },
 ];
 
@@ -167,7 +257,7 @@ export const partnership = {
 // Platforms are not known yet: add a `url` to each handle to turn it into a link.
 export const socials: { handle: string; platform?: string; url?: string }[] = [
   { handle: 'Jesuslovers_network' },
-  { handle: 'Jesusloversnetwork' },
+  { handle: 'jesusloversnetwork', platform: 'Instagram', url: 'https://www.instagram.com/jesusloversnetwork/' },
   { handle: 'JesusLoversNetwork_25' },
   { handle: 'JesusLoversNetworkpage' },
 ];

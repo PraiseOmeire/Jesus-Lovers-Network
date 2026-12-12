@@ -15,10 +15,13 @@ import {
   testimonies,
   partnership,
   socials,
-  heroSlides,
+  gallery2026,
+  volunteerTeams,
+  volunteer,
 } from '../data/site';
 
-import setManImage from '../assets/images/set-man.png';
+import heroImage from '../assets/images/hero.jpg';
+import setManImage from '../assets/images/visionary.png';
 import teamField from '../assets/images/team-field.jpg';
 import teamCommunity from '../assets/images/team-community.jpg';
 import teamSelfie from '../assets/images/team-selfie.jpg';
@@ -26,6 +29,17 @@ import teamMember from '../assets/images/team-member.jpg';
 import mark from '../assets/images/logo-mark.png';
 
 const year = new Date().getFullYear();
+const galleryYears = [
+  { year: '2026', photos: gallery2026 },
+  { year: '2025', photos: gallery },
+];
+const teamIcons: Record<string, string> = {
+  camera:
+    'M4 8a2 2 0 0 1 2-2h1.6l1.2-1.8A1 1 0 0 1 9.6 4h4.8a1 1 0 0 1 .8.4L16.4 6H18a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8Zm8 8.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z',
+  heart: 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z',
+  megaphone: 'M4 10v4a1 1 0 0 0 1 1h2l5 4V5L7 9H5a1 1 0 0 0-1 1Zm11-2.5a5 5 0 0 1 0 9M17.5 5a8.5 8.5 0 0 1 0 14',
+  calendar: 'M5 6h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Zm-1 4h16M8 3v4m8-4v4m-8 7h2m3 0h2m-7 3h2',
+};
 ---
 
 <Base>
@@ -34,27 +48,16 @@ const year = new Date().getFullYear();
   <main id="top">
     <!-- HERO -->
     <section class="hero">
-      <div class="hero-slides" data-hero-slides>
-        {
-          heroSlides.map((s, i) => (
-            <Image
-              src={s.image}
-              alt={s.alt}
-              class:list={['hero-img', { 'is-active': i === 0 }]}
-              style={s.position ? `object-position: ${s.position}` : undefined}
-              widths={[640, 960, 1400, 2000]}
-              sizes="100vw"
-              loading={i === 0 ? 'eager' : 'lazy'}
-              fetchpriority={i === 0 ? 'high' : 'auto'}
-              aria-hidden={i === 0 ? undefined : 'true'}
-            />
-          ))
-        }
-      </div>
+      <Image
+        src={heroImage}
+        alt="Young members of Jesus Lovers Network smiling with hands stretched out"
+        class="hero-img"
+        widths={[640, 960, 1080]}
+        sizes="100vw"
+        loading="eager"
+        fetchpriority="high"
+      />
       <div class="hero-shade"></div>
-      <div class="hero-dots" aria-hidden="true">
-        {heroSlides.map((_, i) => <span class:list={{ 'is-active': i === 0 }}></span>)}
-      </div>
       <div class="wrap hero-inner">
         <p class="eyebrow">Welcome to</p>
         <h1>Jesus Lovers <em>Network</em></h1>
@@ -119,10 +122,10 @@ const year = new Date().getFullYear();
       <div class="wrap setman-grid">
         <div class="setman-photo" data-reveal>
           <div class="halo" aria-hidden="true"></div>
-          <Image src={setManImage} alt={setMan.name} widths={[360, 560, 760]} sizes="(max-width: 860px) 70vw, 380px" />
+          <Image src={setManImage} alt={setMan.name} widths={[400, 640, 900]} sizes="(max-width: 860px) 80vw, 420px" />
         </div>
         <div class="setman-text" data-reveal>
-          <p class="eyebrow">Meet the Set-Man</p>
+          <p class="eyebrow">Meet the visionary leader</p>
           <h2 class="section-title">{setMan.name}</h2>
           <p class="role">{setMan.role}</p>
           <div class="bio">
@@ -205,16 +208,29 @@ const year = new Date().getFullYear();
           <p class="lede">Schools, communities and crusade grounds across Ota and beyond.</p>
         </div>
 
-        <div class="gallery-grid">
+        <div class="year-tabs" role="tablist" aria-label="Gallery year">
           {
-            gallery.map((g) => (
-              <figure class:list={['shot', { wide: g.wide, tall: g.tall }]} data-reveal>
-                <Image src={g.image} alt={g.caption} widths={[400, 700, 1000]} sizes="(max-width: 700px) 100vw, 40vw" />
-                <figcaption>{g.caption}</figcaption>
-              </figure>
+            galleryYears.map((y) => (
+              <button type="button" role="tab" class="year-tab" data-year-tab={y.year} aria-selected="false" id={`tab-${y.year}`} aria-controls={`panel-${y.year}`}>
+                {y.year}
+                <span>{y.photos.length} photos</span>
+              </button>
             ))
           }
         </div>
+
+        {
+          galleryYears.map((y) => (
+            <div class="gallery-grid" data-year-panel={y.year} id={`panel-${y.year}`} role="tabpanel" aria-labelledby={`tab-${y.year}`}>
+              {y.photos.map((g) => (
+                <figure class:list={['shot', { wide: g.wide, tall: g.tall }]}>
+                  <Image src={g.image} alt={g.caption} widths={[400, 700, 1000]} sizes="(max-width: 700px) 100vw, 40vw" />
+                  <figcaption>{g.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          ))
+        }
       </div>
     </section>
 
@@ -244,18 +260,68 @@ const year = new Date().getFullYear();
       <div class="wrap">
         <div class="center-head" data-reveal>
           <p class="eyebrow">Testimonies</p>
-          <h2 class="section-title">What God did at <em>Light-Up 2025.</em></h2>
+          <h2 class="section-title">What God is <em>doing.</em></h2>
+          <p class="lede">Stories from students and members — from the Light-Up Conference and from two years of Jesus Lovers Network.</p>
         </div>
         <div class="testi-grid">
           {
-            testimonies.map((t) => (
-              <figure class="testi" data-reveal>
-                <span class="quote-mark" aria-hidden="true">“</span>
-                <blockquote>{t.quote}</blockquote>
-                <figcaption>— {t.name}</figcaption>
-              </figure>
+            testimonies.map((t) => {
+              const paras = t.quote.split('\n\n');
+              const long = t.quote.length > 420;
+              return (
+                <figure class:list={['testi', { long }]} data-reveal>
+                  <span class="quote-mark" aria-hidden="true">“</span>
+                  <span class="testi-source">{t.source}</span>
+                  <blockquote>
+                    {paras.map((p) => <p>{p}</p>)}
+                  </blockquote>
+                  {long && (
+                    <button type="button" class="read-more" data-read-more aria-expanded="false">
+                      Read more
+                    </button>
+                  )}
+                  <figcaption>— {t.name}</figcaption>
+                </figure>
+              );
+            })
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- VOLUNTEER -->
+    <section id="volunteer" class="section volunteer">
+      <div class="wrap">
+        <div class="center-head" data-reveal>
+          <p class="eyebrow">Get involved</p>
+          <h2 class="section-title">Join our <em>volunteer team.</em></h2>
+          <p class="lede">{volunteer.intro}</p>
+        </div>
+
+        <ul class="teams" aria-label="Volunteer teams">
+          {
+            volunteerTeams.map((t, i) => (
+              <li class={`team-card team-${i + 1}`} data-reveal>
+                <span class="team-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d={teamIcons[t.icon]} />
+                  </svg>
+                </span>
+                <span class="team-text">
+                  <strong>{t.name}</strong>
+                  <span>{t.text}</span>
+                </span>
+              </li>
             ))
           }
+        </ul>
+
+        <div class="join" data-reveal>
+          <a href={volunteer.joinLink} target="_blank" rel="noopener" class="btn btn-primary join-btn">
+            Join the team
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" /></svg>
+          </a>
+          <p class="join-note">Tap to send us a WhatsApp message and tell us which team you’d like to serve in.</p>
         </div>
       </div>
     </section>
@@ -370,26 +436,25 @@ const year = new Date().getFullYear();
 </Base>
 
 <script>
-  // Hero slideshow: fade to the next photo every few seconds.
-  const slides = [...document.querySelectorAll<HTMLElement>('[data-hero-slides] img')];
-  const dots = [...document.querySelectorAll<HTMLElement>('.hero-dots span')];
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (slides.length > 1 && !reduceMotion) {
-    let current = 0;
-    const show = (next: number) => {
-      slides[current].classList.remove('is-active');
-      dots[current]?.classList.remove('is-active');
-      current = next;
-      slides[current].classList.add('is-active');
-      dots[current]?.classList.add('is-active');
-    };
-    let timer = window.setInterval(() => show((current + 1) % slides.length), 6000);
-    // Pause while the tab is hidden so it doesn't race through slides on return.
-    document.addEventListener('visibilitychange', () => {
-      window.clearInterval(timer);
-      if (!document.hidden) timer = window.setInterval(() => show((current + 1) % slides.length), 6000);
+  // Gallery year tabs: show one year's photos at a time.
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-year-tab]')];
+  const panels = [...document.querySelectorAll<HTMLElement>('[data-year-panel]')];
+  const showYear = (year: string) => {
+    tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.yearTab === year)));
+    panels.forEach((p) => (p.hidden = p.dataset.yearPanel !== year));
+  };
+  tabs.forEach((t) => t.addEventListener('click', () => showYear(t.dataset.yearTab!)));
+  if (tabs.length) showYear(tabs[0].dataset.yearTab!);
+
+  // Testimonies: unfold long ones.
+  document.querySelectorAll<HTMLButtonElement>('[data-read-more]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('.testi')!;
+      const open = card.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? 'Show less' : 'Read more';
     });
-  }
+  });
 
   document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
     btn.addEventListener('click', async () => {
@@ -417,71 +482,14 @@ const year = new Date().getFullYear();
     isolation: isolate;
   }
 
-  .hero-slides {
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-    background: var(--ink);
-  }
-
   .hero-img {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center 35%;
-    opacity: 0;
-    transform: scale(1.06);
-    transition:
-      opacity 1.6s ease,
-      transform 7.5s ease-out;
-  }
-
-  .hero-img.is-active {
-    opacity: 1;
-    transform: scale(1);
-  }
-
-  .hero-dots {
-    position: absolute;
-    right: var(--gutter);
-    top: 50%;
-    translate: 0 -50%;
-    display: grid;
-    gap: 0.55rem;
-  }
-
-  .hero-dots span {
-    width: 3px;
-    height: 1.4rem;
-    border-radius: 3px;
-    background: rgb(255 255 255 / 0.3);
-    transition:
-      background-color 0.4s,
-      height 0.4s;
-  }
-
-  .hero-dots span.is-active {
-    height: 2.6rem;
-    background: var(--gold);
-  }
-
-  @media (max-width: 700px) {
-    .hero-dots {
-      top: auto;
-      bottom: 1.25rem;
-      translate: none;
-      grid-auto-flow: column;
-    }
-    .hero-dots span {
-      width: 1.2rem;
-      height: 3px;
-    }
-    .hero-dots span.is-active {
-      width: 2.2rem;
-      height: 3px;
-    }
+    object-position: center 42%;
+    z-index: -2;
   }
 
   .hero-shade {
@@ -698,7 +706,7 @@ const year = new Date().getFullYear();
     }
   }
 
-  /* ---------- Set-Man ---------- */
+  /* ---------- Visionary leader ---------- */
   .setman {
     overflow: hidden;
     padding-bottom: 0;
@@ -720,18 +728,21 @@ const year = new Date().getFullYear();
 
   .setman-photo img {
     position: relative;
-    width: min(100%, 380px);
+    width: min(100%, 420px);
   }
 
   .halo {
     position: absolute;
     left: 50%;
-    top: 12%;
-    width: min(110%, 440px);
-    aspect-ratio: 1;
+    bottom: 0;
+    width: min(78%, 330px);
+    height: 78%;
     translate: -50% 0;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgb(184 24 47 / 0.55), rgb(184 24 47 / 0) 68%);
+    border-radius: 22px 22px 0 0;
+    background:
+      radial-gradient(circle at 50% 30%, rgb(255 255 255 / 0.18), transparent 60%),
+      linear-gradient(160deg, #d9b45a, #a8792c);
+    box-shadow: 0 0 80px rgb(201 163 106 / 0.25);
   }
 
   .setman-text {
@@ -1105,16 +1116,21 @@ const year = new Date().getFullYear();
   }
 
   /* ---------- Testimonies ---------- */
+  .testimonies .center-head .lede {
+    margin-inline: auto;
+  }
+
   .testi-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
     gap: 1.25rem;
+    align-items: start;
   }
 
   .testi {
     position: relative;
     margin: 0;
-    padding: 2.25rem 2rem 2rem;
+    padding: 2rem 1.85rem 1.75rem;
     background: var(--ink-2);
     border: 1px solid rgb(255 255 255 / 0.07);
     border-radius: var(--radius);
@@ -1122,21 +1138,63 @@ const year = new Date().getFullYear();
 
   .quote-mark {
     position: absolute;
-    top: 0.5rem;
-    right: 1.5rem;
+    top: 0.4rem;
+    right: 1.4rem;
     font-family: var(--font-display-stack);
-    font-size: 6rem;
+    font-size: 5.5rem;
     line-height: 1;
     color: var(--crimson);
     opacity: 0.6;
   }
 
+  .testi-source {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgb(201 163 106 / 0.35);
+    border-radius: 999px;
+    padding: 0.3rem 0.75rem;
+  }
+
   .testi blockquote {
-    margin: 0;
+    margin: 1.1rem 0 0;
     font-family: var(--font-display-stack);
-    font-size: 1.22rem;
-    line-height: 1.5;
+    font-size: 1.12rem;
+    line-height: 1.55;
     position: relative;
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  /* Long testimonies start folded (only when the Read more button can work). */
+  :global(.js) .testi.long:not(.is-open) blockquote {
+    max-height: 13.5em;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(#000 60%, transparent);
+    mask-image: linear-gradient(#000 60%, transparent);
+  }
+
+  .read-more {
+    display: none;
+    margin-top: 0.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--cream);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--crimson);
+    cursor: pointer;
+  }
+
+  :global(.js) .read-more {
+    display: inline-block;
   }
 
   .testi figcaption {
@@ -1146,8 +1204,175 @@ const year = new Date().getFullYear();
     font-size: 0.95rem;
   }
 
-  @media (max-width: 760px) {
-    .testi-grid {
+  /* ---------- Gallery year tabs ---------- */
+  .year-tabs {
+    display: flex;
+    gap: 0.6rem;
+    margin: -1.5rem 0 2rem;
+  }
+
+  .year-tab {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.55rem;
+    padding: 0.65rem 1.3rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-family: var(--font-display-stack);
+    font-size: 1.25rem;
+    cursor: pointer;
+    transition:
+      background-color 0.2s,
+      border-color 0.2s,
+      color 0.2s;
+  }
+
+  .year-tab span {
+    font-family: var(--font-body-stack);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .year-tab:hover {
+    border-color: var(--ink);
+  }
+
+  .year-tab[aria-selected='true'] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--cream);
+  }
+
+  .year-tab[aria-selected='true'] span {
+    color: var(--gold);
+  }
+
+  .gallery-grid + .gallery-grid {
+    margin-top: 1rem;
+  }
+
+  /* ---------- Volunteer ---------- */
+  .volunteer {
+    background: var(--sand);
+  }
+
+  .volunteer .center-head .lede {
+    margin-inline: auto;
+  }
+
+  .teams {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    max-width: 900px;
+    margin-inline: auto;
+  }
+
+  .team-card {
+    --accent: var(--crimson);
+    --tint: rgb(184 24 47 / 0.1);
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    padding: 1.15rem 1.5rem 1.15rem 1.15rem;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--accent);
+    border-radius: 999px 18px 18px 999px;
+    box-shadow: 0 10px 30px -22px rgb(23 17 15 / 0.5);
+  }
+
+  .team-2 {
+    --accent: #b8862f;
+    --tint: rgb(201 163 106 / 0.2);
+  }
+
+  .team-3 {
+    --accent: #2f6b4f;
+    --tint: rgb(47 107 79 / 0.12);
+  }
+
+  .team-4 {
+    --accent: var(--ink);
+    --tint: rgb(23 17 15 / 0.08);
+  }
+
+  .team-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 3.4rem;
+    height: 3.4rem;
+    border-radius: 50%;
+    background: var(--tint);
+    color: var(--accent);
+  }
+
+  .team-icon svg {
+    width: 1.6rem;
+    height: 1.6rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .team-text {
+    display: grid;
+    gap: 0.1rem;
+  }
+
+  .team-text strong {
+    font-family: var(--font-display-stack);
+    font-weight: 500;
+    font-size: 1.3rem;
+    line-height: 1.2;
+  }
+
+  .team-text span {
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+
+  .join {
+    display: grid;
+    justify-items: center;
+    gap: 0.9rem;
+    margin-top: 2.75rem;
+    text-align: center;
+  }
+
+  .join-btn {
+    padding: 1.1rem 2.2rem;
+    font-size: 1.05rem;
+  }
+
+  .join-btn svg {
+    width: 1.2rem;
+    height: 1.2rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .join-note {
+    font-size: 0.92rem;
+    color: var(--muted);
+    max-width: 40ch;
+  }
+
+  @media (max-width: 700px) {
+    .teams {
       grid-template-columns: 1fr;
     }
   }
