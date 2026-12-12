@@ -12,6 +12,8 @@ import crusadeNight from '../assets/images/crusade-2025-night.jpg';
 import crusadePreaching from '../assets/images/crusade-2025-preaching.jpg';
 import ministryPrayer from '../assets/images/ministry-prayer.jpg';
 import ministryCrowd from '../assets/images/ministry-crowd.jpg';
+import teamEvent from '../assets/images/team-event.jpg';
+import teamField from '../assets/images/team-field.jpg';
 
 export const site = {
   name: 'Jesus Lovers Network',
@@ -20,6 +22,17 @@ export const site = {
   description:
     'Jesus Lovers Network raises young people to become lovers of Christ through school evangelism, prayer, conferences and crusades.',
 };
+
+// The home page hero fades through these photos in order, about every 6 seconds.
+// `position` (optional) moves the crop, e.g. 'center 30%'.
+export const heroSlides: { image: ImageMetadata; alt: string; position?: string }[] = [
+  { image: teamEvent, alt: 'The Jesus Lovers Network team together at an outreach' },
+  { image: crusadeNight, alt: 'An evening crowd gathered at the Jesus the Way crusade', position: 'center 55%' },
+  { image: filmshowIgbala, alt: 'Students watching a gospel film show in a school hall', position: 'center 45%' },
+  { image: evangelismMeritLand, alt: 'School evangelism at Merit Land School, Ota', position: 'center 45%' },
+  { image: ministryCrowd, alt: 'Prayer and ministry at an outreach', position: 'center 40%' },
+  { image: teamField, alt: 'Team members standing together on a school field', position: 'center 40%' },
+];
 
 export const nav = [
   { label: 'About', href: '#about' },

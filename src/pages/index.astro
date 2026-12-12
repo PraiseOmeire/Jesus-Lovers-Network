@@ -15,9 +15,9 @@ import {
   testimonies,
   partnership,
   socials,
+  heroSlides,
 } from '../data/site';
 
-import heroImage from '../assets/images/team-event.jpg';
 import setManImage from '../assets/images/set-man.png';
 import teamField from '../assets/images/team-field.jpg';
 import teamCommunity from '../assets/images/team-community.jpg';
@@ -34,16 +34,27 @@ const year = new Date().getFullYear();
   <main id="top">
     <!-- HERO -->
     <section class="hero">
-      <Image
-        src={heroImage}
-        alt="The Jesus Lovers Network team together at an outreach"
-        class="hero-img"
-        widths={[640, 960, 1400, 2000]}
-        sizes="100vw"
-        loading="eager"
-        fetchpriority="high"
-      />
+      <div class="hero-slides" data-hero-slides>
+        {
+          heroSlides.map((s, i) => (
+            <Image
+              src={s.image}
+              alt={s.alt}
+              class:list={['hero-img', { 'is-active': i === 0 }]}
+              style={s.position ? `object-position: ${s.position}` : undefined}
+              widths={[640, 960, 1400, 2000]}
+              sizes="100vw"
+              loading={i === 0 ? 'eager' : 'lazy'}
+              fetchpriority={i === 0 ? 'high' : 'auto'}
+              aria-hidden={i === 0 ? undefined : 'true'}
+            />
+          ))
+        }
+      </div>
       <div class="hero-shade"></div>
+      <div class="hero-dots" aria-hidden="true">
+        {heroSlides.map((_, i) => <span class:list={{ 'is-active': i === 0 }}></span>)}
+      </div>
       <div class="wrap hero-inner">
         <p class="eyebrow">Welcome to</p>
         <h1>Jesus Lovers <em>Network</em></h1>
@@ -359,6 +370,27 @@ const year = new Date().getFullYear();
 </Base>
 
 <script>
+  // Hero slideshow: fade to the next photo every few seconds.
+  const slides = [...document.querySelectorAll<HTMLElement>('[data-hero-slides] img')];
+  const dots = [...document.querySelectorAll<HTMLElement>('.hero-dots span')];
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (slides.length > 1 && !reduceMotion) {
+    let current = 0;
+    const show = (next: number) => {
+      slides[current].classList.remove('is-active');
+      dots[current]?.classList.remove('is-active');
+      current = next;
+      slides[current].classList.add('is-active');
+      dots[current]?.classList.add('is-active');
+    };
+    let timer = window.setInterval(() => show((current + 1) % slides.length), 6000);
+    // Pause while the tab is hidden so it doesn't race through slides on return.
+    document.addEventListener('visibilitychange', () => {
+      window.clearInterval(timer);
+      if (!document.hidden) timer = window.setInterval(() => show((current + 1) % slides.length), 6000);
+    });
+  }
+
   document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
     btn.addEventListener('click', async () => {
       try {
@@ -385,6 +417,13 @@ const year = new Date().getFullYear();
     isolation: isolate;
   }
 
+  .hero-slides {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: var(--ink);
+  }
+
   .hero-img {
     position: absolute;
     inset: 0;
@@ -392,7 +431,57 @@ const year = new Date().getFullYear();
     height: 100%;
     object-fit: cover;
     object-position: center 35%;
-    z-index: -2;
+    opacity: 0;
+    transform: scale(1.06);
+    transition:
+      opacity 1.6s ease,
+      transform 7.5s ease-out;
+  }
+
+  .hero-img.is-active {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .hero-dots {
+    position: absolute;
+    right: var(--gutter);
+    top: 50%;
+    translate: 0 -50%;
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  .hero-dots span {
+    width: 3px;
+    height: 1.4rem;
+    border-radius: 3px;
+    background: rgb(255 255 255 / 0.3);
+    transition:
+      background-color 0.4s,
+      height 0.4s;
+  }
+
+  .hero-dots span.is-active {
+    height: 2.6rem;
+    background: var(--gold);
+  }
+
+  @media (max-width: 700px) {
+    .hero-dots {
+      top: auto;
+      bottom: 1.25rem;
+      translate: none;
+      grid-auto-flow: column;
+    }
+    .hero-dots span {
+      width: 1.2rem;
+      height: 3px;
+    }
+    .hero-dots span.is-active {
+      width: 2.2rem;
+      height: 3px;
+    }
   }
 
   .hero-shade {
