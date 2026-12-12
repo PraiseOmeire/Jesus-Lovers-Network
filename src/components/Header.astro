@@ -1,0 +1,202 @@
+---
+import { Image } from 'astro:assets';
+import { nav, site } from '../data/site';
+import mark from '../assets/images/logo-mark.png';
+---
+
+<header class="header" data-header>
+  <div class="wrap bar">
+    <a href="#top" class="brand" aria-label={`${site.name}, back to top`}>
+      <Image src={mark} alt="" width={44} height={44} class="brand-mark" loading="eager" />
+      <span class="brand-name">Jesus Lovers<br /><span>Network</span></span>
+    </a>
+
+    <nav class="nav" aria-label="Main">
+      <ul>
+        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <a href="#partner" class="btn btn-primary cta">Partner with us</a>
+
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-btn>
+      <span class="visually-hidden">Menu</span>
+      <span class="bars" aria-hidden="true"><span></span><span></span></span>
+    </button>
+  </div>
+
+  <div class="mobile" id="mobile-menu" data-menu hidden>
+    <ul>
+      {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      <li><a href="#partner" class="btn btn-primary">Partner with us</a></li>
+    </ul>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]')!;
+  const btn = document.querySelector<HTMLButtonElement>('[data-menu-btn]')!;
+  const menu = document.querySelector<HTMLElement>('[data-menu]')!;
+
+  const onScroll = () => header.classList.toggle('is-solid', window.scrollY > 40);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  const setOpen = (open: boolean) => {
+    btn.setAttribute('aria-expanded', String(open));
+    menu.hidden = !open;
+    header.classList.toggle('is-open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+  btn.addEventListener('click', () => setOpen(btn.getAttribute('aria-expanded') !== 'true'));
+  menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  window.addEventListener('keydown', (e) => e.key === 'Escape' && setOpen(false));
+</script>
+
+<style>
+  .header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    color: #fff;
+    transition:
+      background-color 0.3s,
+      box-shadow 0.3s;
+  }
+
+  .header.is-solid,
+  .header.is-open {
+    background: rgb(23 17 15 / 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.06);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    height: 4.75rem;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    text-decoration: none;
+    margin-right: auto;
+  }
+
+  .brand-mark {
+    width: 2.6rem;
+    height: auto;
+  }
+
+  .brand-name {
+    font-family: var(--font-display-stack);
+    font-size: 1.08rem;
+    line-height: 1.05;
+    font-weight: 600;
+  }
+
+  .brand-name span {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--gold);
+  }
+
+  .nav ul {
+    display: flex;
+    gap: 1.9rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav a {
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    opacity: 0.85;
+    transition: opacity 0.2s;
+  }
+
+  .nav a:hover {
+    opacity: 1;
+  }
+
+  .cta {
+    padding: 0.7rem 1.25rem;
+    font-size: 0.9rem;
+  }
+
+  .menu-btn {
+    display: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.1);
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .bars {
+    display: grid;
+    gap: 6px;
+    width: 20px;
+    margin: auto;
+  }
+
+  .bars span {
+    height: 2px;
+    background: currentColor;
+    border-radius: 2px;
+    transition: transform 0.25s;
+  }
+
+  .is-open .bars span:first-child {
+    transform: translateY(4px) rotate(45deg);
+  }
+
+  .is-open .bars span:last-child {
+    transform: translateY(-4px) rotate(-45deg);
+  }
+
+  .mobile {
+    height: calc(100dvh - 4.75rem);
+    padding: 1.5rem var(--gutter) 2rem;
+  }
+
+  .mobile ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .mobile a:not(.btn) {
+    display: block;
+    padding: 0.85rem 0;
+    font-family: var(--font-display-stack);
+    font-size: 1.9rem;
+    text-decoration: none;
+    border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  }
+
+  .mobile .btn {
+    margin-top: 1.5rem;
+    width: 100%;
+  }
+
+  @media (max-width: 940px) {
+    .nav,
+    .cta {
+      display: none;
+    }
+    .menu-btn {
+      display: block;
+    }
+  }
+</style>
