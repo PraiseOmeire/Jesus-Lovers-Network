@@ -192,7 +192,7 @@ export const testimonies = [
     source: 'My JLN Story · 2026',
     name: 'Sis. Lydia',
     quote:
-      'I’m grateful to God for Jesus Lovers Network. These two years, I can testify that I have not lost my phone — before now, I usually lost my phone. I want to thank God for our Thursday programmes; I always get a word of encouragement and a word of comfort every time I come. I also want to thank God for expanding the vision of AI in schools, and for the gift of a mentor for timely direction.',
+      'I’m grateful to God for Jesus Lovers Network. These two years, I can testify that I have not lost my phone — before now, I usually lost my phone. I want to thank God for our Thursday programmes; I always get a word of encouragement and a word of comfort every time I come. I also want to thank God for expanding the vision of my AI tutoring to schools, and for the gift of a mentor for timely direction.',
   },
   {
     source: 'My JLN Story · 2026',
